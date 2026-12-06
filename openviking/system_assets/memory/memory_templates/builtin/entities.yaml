@@ -12,6 +12,9 @@ description: |
   peer_id and is never written to the user-level space.
 directory: "viking://user/{{ user_space }}/memories/entities"
 filename_template: "{{ category|lower }}/{{ name|lower }}.md"
+abstract_template: >-
+  {% if subdirectory %}Remembered entities in the {{ subdirectory }} category.
+  {% else %}Remembered people, projects, and other entities organized by category.{% endif %}
 enabled: true
 embedding_template: |-
   {{ category }}
